@@ -41,6 +41,7 @@ public class Main {
             System.out.println("4 – Haladás rögzítése");
             System.out.println("5 – Feladat befejezése");
             System.out.println("6 – Mentés újrapróbálása");
+            System.out.println("7 – Feladat ajánlása");
             System.out.println("0 – Kilépés");
             System.out.print("Választás: ");
             switch (bemenet.nextLine().strip()) {
@@ -50,6 +51,7 @@ public class Main {
                 case "4" -> haladasRogzitese();
                 case "5" -> feladatBefejezese();
                 case "6" -> mentes();
+                case "7" -> ajanlas();
                 case "0" -> {
                     if (mentetlenValtozasok) {
                         System.out.print("A változtatások nincsenek mentve. Biztosan kilépsz? (igen/nem): ");
@@ -116,6 +118,21 @@ public class Main {
             System.out.println("A feladat befejezve.");
             mentes();
         } catch (FeladatKivetel e) { System.out.println("Hiba: " + e.getMessage()); }
+    }
+
+    private void ajanlas() {
+        System.out.println("Ajánlás módja: 1 – Határidő szerint, 2 – Rendelkezésre álló idő szerint");
+        int valasztas = szamTartomanyban("Mód sorszáma: ", 1, 2);
+        int perc = pozitivSzam("Hány perced van tanulni? ");
+        AjanlasiStrategia strategia = valasztas == 1 ? new HataridoStrategia() : new IdoStrategia();
+        strategia.ajanlas(tantargyak, perc, LocalDate.now()).ifPresentOrElse(ajanlas -> {
+            TanulasiFeladat feladat = ajanlas.feladat();
+            System.out.printf("Ajánlott: %s – %s [%s]%n", ajanlas.tantargy().getNev(), feladat.getNev(), feladat.getTipus());
+            System.out.println("Miért? " + ajanlas.indoklas());
+            System.out.printf("Javasolt összes munkaidő: %d perc.%n", ajanlas.munkaPerc());
+            System.out.printf("A típushoz javasolt egybefüggő munkaszakasz legfeljebb %d perc; a munka több szakaszra is osztható.%n", feladat.getJavasoltSzakaszPerc());
+            System.out.println("A munkaidőt utólag a 4-es menüpontban rögzítheted.");
+        }, () -> System.out.println("Nincs ajánlható, folyamatban lévő feladat."));
     }
 
     private Tantargy tantargyValasztasa() {

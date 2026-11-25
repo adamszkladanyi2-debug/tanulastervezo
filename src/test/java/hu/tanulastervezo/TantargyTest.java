@@ -7,7 +7,7 @@ class TantargyTest {
     @Test
     void tantargyhozFeladatAdhato() {
         Tantargy tantargy = new Tantargy("Programozás 2");
-        TanulasiFeladat feladat = new TanulasiFeladat("Gyakorlás", 30);
+        TanulasiFeladat feladat = new Gyakorlas("Gyakorlás", 30);
         tantargy.feladatHozzaadasa(feladat);
         assertEquals(1, tantargy.getFeladatok().size());
         assertSame(feladat, tantargy.getFeladatok().get(0));
@@ -22,7 +22,7 @@ class TantargyTest {
     void aKiadottListaNemModosithato() {
         Tantargy tantargy = new Tantargy("Programozás 2");
         assertThrows(UnsupportedOperationException.class, () ->
-                tantargy.getFeladatok().add(new TanulasiFeladat("Gyakorlás", 30)));
+                tantargy.getFeladatok().add(new Gyakorlas("Gyakorlás", 30)));
         assertTrue(tantargy.getFeladatok().isEmpty());
     }
 }

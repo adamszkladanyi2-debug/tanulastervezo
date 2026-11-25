@@ -20,7 +20,7 @@ class AdatTaroloTest {
     void elmentiEsVisszatoltiATantargyakatEsFeladatokat() throws Exception {
         AdatTarolo tarolo = new AdatTarolo(konyvtar.resolve("adatok.bin"));
         Tantargy tantargy = new Tantargy("Programozás 2");
-        tantargy.feladatHozzaadasa(new TanulasiFeladat("Öröklés gyakorlása", 45));
+        tantargy.feladatHozzaadasa(new Gyakorlas("Öröklés gyakorlása", 45));
         Tantargy ures = new Tantargy("Matematika");
         tarolo.mentes(List.of(tantargy, ures));
         List<Tantargy> betoltott = tarolo.betoltes();

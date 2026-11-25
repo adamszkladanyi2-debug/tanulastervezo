@@ -7,4 +7,4 @@ target/
 .DS_Store
 
 # A saját tanulási adataid ne kerüljenek a GitHubra
-tanulastervezo-adatok.bin
+tanulastervezo-adatok.bin*

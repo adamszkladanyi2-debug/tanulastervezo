@@ -9,20 +9,26 @@ import java.util.Objects;
 
 /** A feladatok közös adatai és viselkedése. */
 public abstract class TanulasiFeladat {
-    private final String nev;
-    private final int becsultIdoPerc;
-    private final LocalDate hatarido;
-    private final Prioritas prioritas;
+    private String nev;
+    private int becsultIdoPerc;
+    private LocalDate hatarido;
+    private Prioritas prioritas;
     private int raforditottPerc;
     private boolean befejezve;
 
     protected TanulasiFeladat(String nev, int becsultIdoPerc, LocalDate hatarido, Prioritas prioritas) {
+        adatokModositasa(nev, becsultIdoPerc, hatarido, prioritas);
+    }
+
+    /** Minden adatot ellenőriz, mielőtt bármelyiket megváltoztatná. */
+    public final void adatokModositasa(String nev, int becsultIdoPerc, LocalDate hatarido, Prioritas prioritas) {
         if (nev == null || nev.isBlank()) throw new IllegalArgumentException("A feladat neve nem lehet üres.");
         if (becsultIdoPerc <= 0) throw new IllegalArgumentException("A becsült időnek pozitívnak kell lennie.");
+        Objects.requireNonNull(prioritas, "A prioritás nem lehet null.");
         this.nev = nev.strip();
         this.becsultIdoPerc = becsultIdoPerc;
         this.hatarido = hatarido;
-        this.prioritas = Objects.requireNonNull(prioritas, "A prioritás nem lehet null.");
+        this.prioritas = prioritas;
     }
 
     public String getNev() { return nev; }
@@ -43,6 +49,11 @@ public abstract class TanulasiFeladat {
     public void befejezes() throws FeladatKivetel {
         if (befejezve) throw new FeladatKivetel("A feladat már be van fejezve.");
         befejezve = true;
+    }
+
+    public void ujranyitas() throws FeladatKivetel {
+        if (!befejezve) throw new FeladatKivetel("A feladat nincs befejezve.");
+        befejezve = false;
     }
 
     /** Az altípus határozza meg a megjelenített feladattípust. */

@@ -28,6 +28,11 @@ public class Tantargy {
         feladatok.add(Objects.requireNonNull(feladat, "A feladat nem lehet null."));
     }
 
+    /** Csak ebből a tantárgyból távolítja el a feladatot. */
+    public boolean feladatTorlese(TanulasiFeladat feladat) {
+        return feladatok.remove(feladat);
+    }
+
     public List<TanulasiFeladat> getFeladatok() {
         return List.copyOf(feladatok);
     }

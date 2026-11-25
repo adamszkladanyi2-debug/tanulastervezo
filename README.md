@@ -28,7 +28,9 @@ Az első parancs lefordítja a projektet és lefuttatja a JUnit-teszteket; a má
 3. A `3` menüpont kilistázza a tantárgyakat, feladatokat, becslést, ráfordítást, állapotot, határidőt és prioritást.
 4. A `4` menüponttal rögzítsd a tényleges munkát; az `5` menüponttal a feladat külön befejezettnek jelölhető. A tényleges ráfordítás meghaladhatja a becslést; a befejezés nem automatikus.
 5. A `7` menüpontban válassz határidő vagy rendelkezésre álló idő szerinti ajánlást, és add meg a rendelkezésre álló percek számát. A program megjeleníti az indokot és a javasolt munkaidőt; idő szerinti módban több feladatból álló tervet is készít. A munkaidőt külön kell rögzíteni; nincs automatikus időmérés.
-6. A `0` menüponttal kiléphetsz. A `6` menüpont a mentés újrapróbálására is használható.
+6. A `8` menüpontban módosítható a feladat neve, becsült ideje, határideje és prioritása. Enterrel megtartható az előző érték, a határidő pedig `-` jellel törölhető. A módosítás előtt jóváhagyást kér a program; a korábbi haladás és a feladat állapota megmarad.
+7. A `9` menüponttal egy feladat törölhető, külön megerősítés után. A `10` menüpont a befejezett feladatot újra folyamatban lévővé teszi; a korábban ráfordított időt megőrzi.
+8. A `0` menüponttal kiléphetsz. A `6` menüpont a mentés újrapróbálására is használható.
 
 ## Az ajánlás szabályai
 
@@ -58,7 +60,7 @@ A főbb osztályok és kapcsolataik: [UML osztálydiagram](docs/uml.md). A felha
 
 ## Korlátok
 
-- A feladatok és tantárgyak szerkesztése, törlése és a befejezett állapot visszavonása jelenleg nem érhető el a menüben.
+- Tantárgyak módosítása vagy törlése, feladattípus megváltoztatása és a korábban rögzített ráfordítás külön javítása jelenleg nem érhető el a menüben. A feladat törlése nem vonható vissza a programban.
 - A határidő csak dátumot tartalmaz; pontos időpontot és emlékeztetőt nem kezel.
 - Egyfelhasználós, helyi konzolos alkalmazás; nincs szinkronizálás, titkosítás vagy grafikus felület.
 - A becslésen túli munka rögzíthető, de a hátralévő idő ilyenkor nem ismert; a megjelenített becsült hátralévő idő minimuma 0 perc.

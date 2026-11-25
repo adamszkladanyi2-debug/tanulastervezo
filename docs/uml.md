@@ -9,6 +9,7 @@ classDiagram
         -List~TanulasiFeladat~ feladatok
         +getNev() String
         +feladatHozzaadasa(TanulasiFeladat)
+        +feladatTorlese(TanulasiFeladat) boolean
         +getFeladatok() List~TanulasiFeladat~
     }
     class TanulasiFeladat {
@@ -19,8 +20,10 @@ classDiagram
         -Prioritas prioritas
         -int raforditottPerc
         -boolean befejezve
+        +adatokModositasa(nev, ido, hatarido, prioritas)
         +haladasRogzitese(int)
         +befejezes()
+        +ujranyitas()
         +getHatralevoBecsultPerc() int
         +getTipus() String
         +getJavasoltSzakaszPerc() int

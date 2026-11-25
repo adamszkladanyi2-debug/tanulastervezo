@@ -58,8 +58,16 @@ Az alábbi történetek a jelenlegi konzolos alkalmazás működését írják l
 - A korábbi bináris fájl beolvasható, ha még nincs új szöveges adatfájl; a régi fájl nem íródik felül.
 - Tárolási hiba esetén a program jelzi a problémát; a felhasználó újrapróbálhatja a mentést.
 
+## 8. Feladat javítása és törlése
+
+**Hallgatóként** szeretnék javítani egy elírt feladatot, törölni egy feleslegessé vált feladatot, illetve újranyitni, ha tévedésből késznek jelöltem.
+
+- A név, becsült idő, határidő és prioritás módosítható; a meglévő haladás és állapot megmarad. A határidő el is távolítható.
+- Módosítás és törlés előtt a program megerősítést kér; elutasításkor nem változtatja meg az adatokat.
+- Újranyitáskor a feladat ismét folyamatban van, korábban rögzített percei megmaradnak.
+
 ## Ismert hiányok / későbbi bővítések
 
-- Feladatok és tantárgyak módosítása, törlése; befejezett feladat újranyitása.
+- Tantárgyak módosítása és törlése; feladattípus és korábbi ráfordítások javítása.
 - Pontos időt is kezelő határidők és emlékeztetők.
 - Adatok hordozható biztonsági mentése, illetve szinkronizálása.

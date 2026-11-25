@@ -56,6 +56,9 @@ public class Main {
             System.out.println("5 – Feladat befejezése");
             System.out.println("6 – Mentés újrapróbálása");
             System.out.println("7 – Feladat ajánlása");
+            System.out.println("8 – Feladat adatainak módosítása");
+            System.out.println("9 – Feladat törlése");
+            System.out.println("10 – Befejezett feladat újranyitása");
             System.out.println("0 – Kilépés");
             System.out.print("Választás: ");
             switch (bemenet.nextLine().strip()) {
@@ -66,6 +69,9 @@ public class Main {
                 case "5" -> feladatBefejezese();
                 case "6" -> mentes();
                 case "7" -> ajanlas();
+                case "8" -> feladatModositasa();
+                case "9" -> feladatTorlese();
+                case "10" -> feladatUjranyitasa();
                 case "0" -> {
                     if (mentetlenValtozasok) {
                         System.out.print("A változtatások nincsenek mentve. Biztosan kilépsz? (igen/nem): ");
@@ -134,6 +140,89 @@ public class Main {
         } catch (FeladatKivetel e) { System.out.println("Hiba: " + e.getMessage()); }
     }
 
+    private void feladatModositasa() {
+        TanulasiFeladat feladat = feladatValasztasa();
+        if (feladat == null) return;
+        System.out.println("Enterrel megtarthatod a jelenlegi értéket.");
+        System.out.printf("Feladat neve [%s]: ", feladat.getNev());
+        String ujNev = bemenet.nextLine().strip();
+        if (ujNev.isEmpty()) ujNev = feladat.getNev();
+        int ujIdo = pozitivSzamVagyRegi("Becsült idő percben", feladat.getBecsultIdoPerc());
+        LocalDate ujHatarido = hataridoModositasa(feladat.getHatarido());
+        Prioritas ujPrioritas = prioritasModositasa(feladat.getPrioritas());
+        System.out.print("Mented a módosításokat? (igen/nem): ");
+        if (!bemenet.nextLine().strip().equalsIgnoreCase("igen")) {
+            System.out.println("A módosítás elmaradt.");
+            return;
+        }
+        feladat.adatokModositasa(ujNev, ujIdo, ujHatarido, ujPrioritas);
+        System.out.println("Feladat módosítva.");
+        mentes();
+    }
+
+    private void feladatTorlese() {
+        Tantargy tantargy = tantargyValasztasa();
+        if (tantargy == null) return;
+        TanulasiFeladat feladat = feladatValasztasa(tantargy);
+        if (feladat == null) return;
+        System.out.printf("Biztosan törlöd a(z) '%s' feladatot a(z) '%s' tantárgyból? (igen/nem): ",
+                feladat.getNev(), tantargy.getNev());
+        if (!bemenet.nextLine().strip().equalsIgnoreCase("igen")) {
+            System.out.println("A törlés elmaradt.");
+            return;
+        }
+        tantargy.feladatTorlese(feladat);
+        System.out.println("Feladat törölve.");
+        mentes();
+    }
+
+    private void feladatUjranyitasa() {
+        TanulasiFeladat feladat = feladatValasztasa();
+        if (feladat == null) return;
+        try {
+            feladat.ujranyitas();
+            System.out.println("A feladat újra folyamatban van.");
+            mentes();
+        } catch (FeladatKivetel e) { System.out.println("Hiba: " + e.getMessage()); }
+    }
+
+    private int pozitivSzamVagyRegi(String cim, int regi) {
+        while (true) {
+            System.out.printf("%s [%d]: ", cim, regi);
+            String szoveg = bemenet.nextLine().strip();
+            if (szoveg.isEmpty()) return regi;
+            try {
+                int ertek = Integer.parseInt(szoveg);
+                if (ertek > 0) return ertek;
+            } catch (NumberFormatException ignored) { }
+            System.out.println("Adj meg pozitív egész számot, vagy nyomj Entert!");
+        }
+    }
+
+    private LocalDate hataridoModositasa(LocalDate regi) {
+        while (true) {
+            System.out.printf("Határidő [%s] (új dátum: ÉÉÉÉ-HH-NN, törlés: -): ", regi == null ? "nincs" : regi);
+            String szoveg = bemenet.nextLine().strip();
+            if (szoveg.isEmpty()) return regi;
+            if (szoveg.equals("-")) return null;
+            try { return LocalDate.parse(szoveg); }
+            catch (DateTimeParseException e) { System.out.println("Érvénytelen dátum. Példa: 2026-12-01"); }
+        }
+    }
+
+    private Prioritas prioritasModositasa(Prioritas regi) {
+        while (true) {
+            System.out.printf("Prioritás [%s] (1 – alacsony, 2 – közepes, 3 – magas): ", regi.getMegnevezes());
+            switch (bemenet.nextLine().strip()) {
+                case "" -> { return regi; }
+                case "1" -> { return Prioritas.ALACSONY; }
+                case "2" -> { return Prioritas.KOZEPES; }
+                case "3" -> { return Prioritas.MAGAS; }
+                default -> System.out.println("Adj meg 1, 2 vagy 3 értéket, vagy nyomj Entert!");
+            }
+        }
+    }
+
     private void ajanlas() {
         System.out.println("Ajánlás módja: 1 – Határidő szerint, 2 – Rendelkezésre álló idő szerint");
         int valasztas = szamTartomanyban("Mód sorszáma: ", 1, 2);
@@ -184,6 +273,10 @@ public class Main {
     private TanulasiFeladat feladatValasztasa() {
         Tantargy tantargy = tantargyValasztasa();
         if (tantargy == null) return null;
+        return feladatValasztasa(tantargy);
+    }
+
+    private TanulasiFeladat feladatValasztasa(Tantargy tantargy) {
         List<TanulasiFeladat> feladatok = tantargy.getFeladatok();
         if (feladatok.isEmpty()) {
             System.out.println("Ehhez a tantárgyhoz még nincs feladat.");

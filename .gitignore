@@ -1,4 +1,10 @@
+# Maven által előállított fájlok
 target/
+# IntelliJ helyi beállításai
 .idea/
 *.iml
+# macOS
 .DS_Store
+
+# A saját tanulási adataid ne kerüljenek a GitHubra
+tanulastervezo-adatok.bin

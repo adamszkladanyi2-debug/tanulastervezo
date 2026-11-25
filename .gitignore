@@ -8,3 +8,4 @@ target/
 
 # A saját tanulási adataid ne kerüljenek a GitHubra
 tanulastervezo-adatok.bin*
+tanulastervezo-adatok.txt*

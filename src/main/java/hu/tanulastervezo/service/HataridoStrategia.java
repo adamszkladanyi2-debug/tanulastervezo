@@ -1,4 +1,8 @@
-package hu.tanulastervezo;
+package hu.tanulastervezo.service;
+
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
@@ -8,7 +12,7 @@ public class HataridoStrategia implements AjanlasiStrategia {
     @Override
     public Optional<Ajanlas> ajanlas(List<Tantargy> tantargyak, int perc, LocalDate maiNap) {
         Comparator<AjanlasiSeged.Jelolt> sorrend = AjanlasiSeged.HATARIDO.thenComparing(AjanlasiSeged.PRIORITAS);
-        return AjanlasiSeged.nyitottFeladatok(tantargyak, perc, maiNap).stream().min(sorrend).map(j -> {
+        return AjanlasiSeged.nyitottFeladatok(tantargyak, perc, maiNap).stream().sorted(sorrend).findFirst().map(j -> {
             TanulasiFeladat f = j.feladat();
             String indok;
             if (f.getHatarido() == null)

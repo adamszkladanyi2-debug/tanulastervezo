@@ -1,5 +1,9 @@
 package hu.tanulastervezo;
 
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
+
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;

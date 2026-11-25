@@ -1,4 +1,8 @@
-package hu.tanulastervezo;
+package hu.tanulastervezo.domain;
+
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;

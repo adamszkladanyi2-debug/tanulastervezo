@@ -1,6 +1,11 @@
-package hu.tanulastervezo;
+package hu.tanulastervezo.ui;
+
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
 
 import java.nio.file.Path;
+import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -22,8 +27,17 @@ public class Main {
 
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            AdatTarolo tarolo = new AdatTarolo(Path.of("tanulastervezo-adatok.bin"));
-            new Main(scanner, tarolo, tarolo.betoltes()).inditas();
+            Path ujFajl = Path.of("tanulastervezo-adatok.txt");
+            Path regiFajl = Path.of("tanulastervezo-adatok.bin");
+            AdatTarolo tarolo = new AdatTarolo(ujFajl);
+            List<Tantargy> tantargyak;
+            if (Files.notExists(ujFajl) && Files.exists(regiFajl)) {
+                tantargyak = new AdatTarolo(regiFajl).betoltes();
+                System.out.println("Korábbi adatok betöltve; a következő mentés szöveges fájlt hoz létre.");
+            } else {
+                tantargyak = tarolo.betoltes();
+            }
+            new Main(scanner, tarolo, tantargyak).inditas();
         } catch (TarolasiKivetel e) {
             System.err.println("Az adatok betöltése sikertelen. A meglévő fájlt nem írjuk felül.");
             System.err.println(e.getMessage());

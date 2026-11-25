@@ -1,4 +1,8 @@
-package hu.tanulastervezo;
+package hu.tanulastervezo.service;
+
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
@@ -12,7 +16,7 @@ public class IdoStrategia implements AjanlasiStrategia {
                 .thenComparingInt(j -> illeszkedes(j.feladat(), perc))
                 .thenComparing(AjanlasiSeged.PRIORITAS)
                 .thenComparing(AjanlasiSeged.HATARIDO);
-        return AjanlasiSeged.nyitottFeladatok(tantargyak, perc, maiNap).stream().min(sorrend).map(j -> {
+        return AjanlasiSeged.nyitottFeladatok(tantargyak, perc, maiNap).stream().sorted(sorrend).findFirst().map(j -> {
             TanulasiFeladat f = j.feladat();
             int hatralevo = f.getHatralevoBecsultPerc();
             String indok;

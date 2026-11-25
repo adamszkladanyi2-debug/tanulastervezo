@@ -1,4 +1,8 @@
-package hu.tanulastervezo;
+package hu.tanulastervezo.domain;
+
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
 
 public enum Prioritas {
     ALACSONY("alacsony"), KOZEPES("közepes"), MAGAS("magas");

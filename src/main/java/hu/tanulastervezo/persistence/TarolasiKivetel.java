@@ -1,4 +1,8 @@
-package hu.tanulastervezo;
+package hu.tanulastervezo.persistence;
+
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
 
 /** A tanulási adatok mentése vagy betöltése nem sikerült. */
 public class TarolasiKivetel extends Exception {

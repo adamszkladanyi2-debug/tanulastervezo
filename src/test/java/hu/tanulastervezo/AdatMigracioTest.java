@@ -1,5 +1,9 @@
 package hu.tanulastervezo;
 
+import hu.tanulastervezo.domain.*;
+import hu.tanulastervezo.service.*;
+import hu.tanulastervezo.persistence.*;
+
 import java.io.DataOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;

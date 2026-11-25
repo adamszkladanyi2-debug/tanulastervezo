@@ -20,6 +20,7 @@ public class IdoStrategia implements AjanlasiStrategia {
      * A rendelkezésre álló időből egymás után több feladatot ajánl.
      * Nem módosítja a feladatok állapotát vagy a rögzített haladást.
      */
+    @Override
     public List<Ajanlas> tanulasiTerv(List<Tantargy> tantargyak, int perc, LocalDate maiNap) {
         List<AjanlasiSeged.Jelolt> jeloltek = AjanlasiSeged.nyitottFeladatok(tantargyak, perc, maiNap);
         List<Ajanlas> terv = new ArrayList<>();

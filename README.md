@@ -68,4 +68,4 @@ A főbb osztályok és kapcsolataik: [UML osztálydiagram](docs/uml.md). A felha
 
 ## Közreműködő
 
-Projektgazda: `adamszkladanyi2-debug`. A program és a dokumentáció elkészítéséhez AI-segítséget használtunk.
+Projektgazda: `adamszkladanyi2-debug`. A program és a dokumentáció elkészítéséhez AI-segítséget használtam.

@@ -138,7 +138,29 @@ public class Main {
         System.out.println("Ajánlás módja: 1 – Határidő szerint, 2 – Rendelkezésre álló idő szerint");
         int valasztas = szamTartomanyban("Mód sorszáma: ", 1, 2);
         int perc = pozitivSzam("Hány perced van tanulni? ");
-        AjanlasiStrategia strategia = valasztas == 1 ? new HataridoStrategia() : new IdoStrategia();
+        if (valasztas == 2) {
+            List<Ajanlas> terv = new IdoStrategia().tanulasiTerv(tantargyak, perc, LocalDate.now());
+            if (terv.isEmpty()) {
+                System.out.println("Nincs ajánlható, folyamatban lévő feladat.");
+                return;
+            }
+            System.out.println("Javasolt tanulási terv:");
+            int tervezett = 0;
+            for (int i = 0; i < terv.size(); i++) {
+                Ajanlas ajanlas = terv.get(i);
+                TanulasiFeladat feladat = ajanlas.feladat();
+                tervezett += ajanlas.munkaPerc();
+                System.out.printf("%d. %s – %s [%s]: %d perc%n", i + 1, ajanlas.tantargy().getNev(),
+                        feladat.getNev(), feladat.getTipus(), ajanlas.munkaPerc());
+                System.out.println("   Miért? " + ajanlas.indoklas());
+                System.out.printf("   Javasolt maximális egybefüggő munkaszakasz: %d perc.%n", feladat.getJavasoltSzakaszPerc());
+            }
+            System.out.printf("Összes tervezett munkaidő: %d perc; fennmaradó idő: %d perc.%n", tervezett, perc - tervezett);
+            System.out.println("A terv nem számolja a szüneteket, és nem rögzíti automatikusan a haladást.");
+            System.out.println("A tényleges munkaidőt utólag a 4-es menüpontban rögzítheted.");
+            return;
+        }
+        AjanlasiStrategia strategia = new HataridoStrategia();
         strategia.ajanlas(tantargyak, perc, LocalDate.now()).ifPresentOrElse(ajanlas -> {
             TanulasiFeladat feladat = ajanlas.feladat();
             System.out.printf("Ajánlott: %s – %s [%s]%n", ajanlas.tantargy().getNev(), feladat.getNev(), feladat.getTipus());
